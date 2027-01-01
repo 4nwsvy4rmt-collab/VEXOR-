@@ -1,1 +1,11 @@
-
+name: Build iOS
+on: [push]
+jobs:
+build:
+runs-on: macos-latest
+steps:
+- uses: actions/checkout@v3
+- name: Build App
+run: |
+cd ios
+xcodebuild -scheme VEXOR- archive -archivePath build/VEXOR-archive
