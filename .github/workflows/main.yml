@@ -6,7 +6,7 @@ build:
 runs-on: macos-latest
 steps:
 - name: Checkout repo
-uses: actions/checkout@v3
+  uses: actions/checkout@v3
 - name: Build app
 run: |
 xcodebuild -VEXOR YOUR_SCHEME_NAME -archivePath build/app.xcarchive archive
