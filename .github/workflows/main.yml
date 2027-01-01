@@ -1,0 +1,13 @@
+name: Build IPA
+on:
+workflow_dispatch:
+jobs:
+build:
+runs-on: macos-latest
+steps:
+- name: Checkout repo
+uses: actions/checkout@v3
+- name: Build app
+run: |
+xcodebuild -VEXOR YOUR_SCHEME_NAME -archivePath build/app.xcarchive archive
+xcodebuild -exportArchive -archivePath build/app.xcarchive -exportOptionsPlist ExportOptions.plist -exportPath build
