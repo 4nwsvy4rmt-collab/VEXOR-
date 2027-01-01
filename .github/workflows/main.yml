@@ -1,12 +1,15 @@
 name: Build IPA
+
 on:
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: macos-latest
     steps:
       - name: Checkout repo
         uses: actions/checkout@v3
+
       - name: Build app
         run: |
           xcodebuild -workspace Vexor.xcworkspace -scheme Vexor -archivePath build/app.xcarchive archive
